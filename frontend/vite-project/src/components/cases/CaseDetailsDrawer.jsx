@@ -1509,7 +1509,7 @@ export default function CaseDetailsDrawer({
                             EMAIL THREAD
                         ================================================== */}
 
-                        <EmailThread caseId={fullCase.id} />
+                        {/* <EmailThread caseId={fullCase.id} /> */}{/* EMAIL THREAD HIDDEN */}
 
                         {/* =================================================
                             TIMELINE

@@ -62,10 +62,14 @@ export const update = async (req: Request, res: Response): Promise<void> => {
     const division = await prisma.division.findUnique({ where: { id } });
     if (!division) throw new NotFoundError("Target division missing.");
 
-    await verifyDivisionAccess(adminId, division.departmentId);
+    // If a new departmentId is supplied verify access on that department,
+    // otherwise verify on the existing one.
+    const targetDeptId = req.body.departmentId || division.departmentId;
+    await verifyDivisionAccess(adminId, targetDeptId);
 
     const updatedRecord = await DivisionService.updateDivision(id, {
       name: req.body.name,
+      departmentId: req.body.departmentId,
       adminId,
     });
 

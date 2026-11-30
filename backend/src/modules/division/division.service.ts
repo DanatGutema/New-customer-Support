@@ -13,6 +13,7 @@ export interface CreateDivisionInput {
 
 export interface UpdateDivisionInput {
   name?: string;
+  departmentId?: string;
   adminId: string;
 }
 
@@ -128,6 +129,9 @@ export const updateDivision = async (
     data: {
       ...(input.name && {
         name: input.name.trim(),
+      }),
+      ...(input.departmentId && {
+        department: { connect: { id: input.departmentId } },
       }),
       updatedBy: input.adminId,
     },

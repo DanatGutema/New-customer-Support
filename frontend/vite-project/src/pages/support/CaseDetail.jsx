@@ -724,7 +724,7 @@ export default function CaseDetail() {
           {/* EMAIL THREAD */}
 
           <div className="lg:col-span-2">
-            <EmailThread caseId={data.id} />
+            {/* <EmailThread caseId={data.id} /> */}{/* EMAIL THREAD HIDDEN */}
           </div>
 
           {/* TIMELINE */}

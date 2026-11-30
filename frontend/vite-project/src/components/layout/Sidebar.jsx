@@ -69,7 +69,7 @@ function getManagerOrganizationLabel(user) {
 const MANAGER_ITEMS = (user) => [
     { to: "/manager/dashboard",    icon: FaHome,        label: "Dashboard" },
     { to: "/manager/organization", icon: FaBuilding,    label: getManagerOrganizationLabel(user) },
-    { to: "/manager/staff",        icon: FaUserCircle,  label: "Staff" },
+    {/*{ to: "/manager/staff",        icon: FaUserCircle,  label: "Staff" },*/},
     { to: "/manager/cases",        icon: FaTicketAlt,   label: "Cases" },
     { to: "/manager/assign-case",  icon: FaPlusCircle,  label: "Assign Case" },
     { to: "/manager/time-report",  icon: FaClock,       label: "Time Report" },
@@ -152,10 +152,10 @@ function getExtraItemsForUser(user) {
         extras.push({ to: "/manager/time-approvals", icon: FaCheckSquare, label: "Time Approvals",       extra: true });
     }
 
-    // STAFF_READ_ALL / ACCESS_USER_DETAIL → manager staff view
-    if (hasAny(user, "STAFF_READ_ALL", "ACCESS_USER_DETAIL")) {
-        extras.push({ to: "/manager/staff", icon: FaUsers, label: "Staff", extra: true });
-    }
+    // STAFF_READ_ALL / ACCESS_USER_DETAIL → manager staff view (HIDDEN)
+    // if (hasAny(user, "STAFF_READ_ALL", "ACCESS_USER_DETAIL")) {
+    //     extras.push({ to: "/manager/staff", icon: FaUsers, label: "Staff", extra: true });
+    // }
 
     return extras;
 }

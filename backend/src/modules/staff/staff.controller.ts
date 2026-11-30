@@ -362,6 +362,9 @@ export const getStaffDeepDetailProfile = async (req: Request, res: Response, nex
             status: true,
             priority: true,
             createdAt: true,
+            feedback: {
+              select: { rating: true },
+            },
           },
         },
       },
@@ -385,8 +388,8 @@ export const getStaffDeepDetailProfile = async (req: Request, res: Response, nex
     const inProgressCount = activeCases.filter((c: any) => c.status === "IN_PROGRESS").length;
     const closedCount = completedCases.length;
 
-    const ratedCases = completedCases.filter((c: any) => typeof c.rating === "number");
-    const totalRatingSum = ratedCases.reduce((sum: number, c: any) => sum + c.rating, 0);
+    const ratedCases = completedCases.filter((c: any) => typeof c.feedback?.rating === "number");
+    const totalRatingSum = ratedCases.reduce((sum: number, c: any) => sum + c.feedback.rating, 0);
     const averageFeedbackRating =
       ratedCases.length > 0 ? parseFloat((totalRatingSum / ratedCases.length).toFixed(2)) : null;
 
@@ -476,15 +479,22 @@ export const getStaffDeepDetailProfile = async (req: Request, res: Response, nex
           historicalClosedCount: closedCount,
           averageFeedbackRatingReceived: averageFeedbackRating,
         },
-        activeWorkloadList: activeCases,
+        activeWorkloadList: activeCases.map((c: any) => ({
+          id: c.id,
+          caseNumber: c.caseNumber,
+          subject: c.subject,
+          status: c.status,
+          priority: c.priority,
+          createdAt: c.createdAt,
+        })),
         historicalClosedList: completedCases.map((c: any) => ({
           id: c.id,
           caseNumber: c.caseNumber,
           subject: c.subject,
           resolvedAt: c.resolvedAt,
           feedback: {
-            rating: c.rating || null,
-            comment: c.customerFeedback || c.feedback || null,
+            rating: c.feedback?.rating ?? null,
+            comment: null,
           },
         })),
         staffPermissions: agent.staffPermissions?.map((sp: any) => sp.permission) || [],
