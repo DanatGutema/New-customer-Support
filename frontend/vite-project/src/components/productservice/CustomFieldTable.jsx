@@ -2,6 +2,7 @@ import {
     Plus,
     SlidersHorizontal,
     MoreHorizontal,
+    Pencil,
     Power,
     RefreshCw,
     Search,
@@ -20,6 +21,7 @@ import CustomFieldModal from "./CustomFieldModal";
 export default function CustomFieldTable() {
     const [fields, setFields] = useState([]);
     const [open, setOpen] = useState(false);
+    const [editItem, setEditItem] = useState(null);
     const [search, setSearch] = useState("");
     const [statusFilter, setStatusFilter] = useState("ALL");
     const [typeFilter, setTypeFilter] = useState("ALL");

@@ -2,6 +2,7 @@ import {
     Plus,
     GitBranch,
     MoreHorizontal,
+    Pencil,
     Power,
     RefreshCw,
     Search,
@@ -18,6 +19,7 @@ import SubcategoryModal from "./SubcategoryModal";
 export default function SubcategoryTable() {
     const [subcategories, setSubcategories] = useState([]);
     const [open, setOpen] = useState(false);
+    const [editItem, setEditItem] = useState(null);
     const [search, setSearch] = useState("");
     const [statusFilter, setStatusFilter] = useState("ALL");
     const [categoryFilter, setCategoryFilter] = useState("ALL");
@@ -451,6 +453,14 @@ export default function SubcategoryTable() {
                                             <div className="flex items-center justify-end gap-2">
                                                 <button
                                                     type="button"
+                                                    onClick={() => setEditItem(item)}
+                                                    className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-600"
+                                                    title="Edit subcategory"
+                                                >
+                                                    <Pencil className="h-3.5 w-3.5" />
+                                                </button>
+                                                <button
+                                                    type="button"
                                                     onClick={() =>
                                                         toggleStatus(item)
                                                     }
@@ -525,6 +535,14 @@ export default function SubcategoryTable() {
             {open && (
                 <SubcategoryModal
                     close={() => setOpen(false)}
+                    refresh={load}
+                />
+            )}
+
+            {editItem && (
+                <SubcategoryModal
+                    item={editItem}
+                    close={() => setEditItem(null)}
                     refresh={load}
                 />
             )}

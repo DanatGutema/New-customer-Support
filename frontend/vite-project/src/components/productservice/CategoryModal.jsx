@@ -6,52 +6,39 @@ import {
     Save,
 } from "lucide-react";
 
-import { createCategory } from "../../api/productServiceApi";
+import { createCategory, updateCategory } from "../../api/productServiceApi";
 
-export default function CategoryModal({ close, refresh }) {
+export default function CategoryModal({ close, refresh, item = null }) {
+    const isEdit = Boolean(item);
+
     const [form, setForm] = useState({
-        name: "",
-        brandName: "",
+        name: item?.name || "",
+        brandName: item?.brandName || "",
     });
 
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState("");
 
     const handleChange = (field, value) => {
-        setForm((current) => ({
-            ...current,
-            [field]: value,
-        }));
+        setForm((current) => ({ ...current, [field]: value }));
     };
 
     const submit = async (e) => {
         e.preventDefault();
-
-        if (!form.name.trim()) {
-            setError("Category name is required.");
-            return;
-        }
-
-        if (loading) return; // prevent double submission
-
+        if (!form.name.trim()) { setError("Category name is required."); return; }
+        if (loading) return;
         try {
             setLoading(true);
             setError("");
-
-            await createCategory({
-                name: form.name.trim(),
-                brandName: form.brandName.trim(),
-            });
-
+            if (isEdit) {
+                await updateCategory(item.id, { name: form.name.trim(), brandName: form.brandName.trim() });
+            } else {
+                await createCategory({ name: form.name.trim(), brandName: form.brandName.trim() });
+            }
             await refresh();
             close();
         } catch (err) {
-            console.log("Create category error", err);
-
-            setError(
-                err?.response?.data?.message ||
-                    "Unable to create the category. Please try again."
-            );
+            setError(err?.response?.data?.message || (isEdit ? "Unable to update the category." : "Unable to create the category."));
         } finally {
             setLoading(false);
         }
@@ -86,11 +73,11 @@ export default function CategoryModal({ close, refresh }) {
                                 id="category-modal-title"
                                 className="text-base font-semibold text-slate-900"
                             >
-                                Create Category
+                                {isEdit ? "Edit Category" : "Create Category"}
                             </h2>
 
                             <p className="mt-0.5 text-xs text-slate-400">
-                                Add a new product category.
+                                {isEdit ? "Update the product category details." : "Add a new product category."}
                             </p>
                         </div>
                     </div>
@@ -201,12 +188,12 @@ export default function CategoryModal({ close, refresh }) {
                             {loading ? (
                                 <>
                                     <Loader2 className="h-4 w-4 animate-spin" />
-                                    Creating...
+                                    {isEdit ? "Saving..." : "Creating..."}
                                 </>
                             ) : (
                                 <>
                                     <Save className="h-4 w-4" />
-                                    Create Category
+                                    {isEdit ? "Save Changes" : "Create Category"}
                                 </>
                             )}
                         </button>

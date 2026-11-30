@@ -2,6 +2,7 @@ import {
     Plus,
     Layers3,
     MoreHorizontal,
+    Pencil,
     Power,
     RefreshCw,
     Search,
@@ -18,6 +19,7 @@ import CategoryModal from "./CategoryModal";
 export default function CategoryTable() {
     const [categories, setCategories] = useState([]);
     const [open, setOpen] = useState(false);
+    const [editItem, setEditItem] = useState(null);
     const [search, setSearch] = useState("");
     const [statusFilter, setStatusFilter] = useState("ALL");
     const [loading, setLoading] = useState(true);
@@ -364,6 +366,14 @@ export default function CategoryTable() {
                                             <div className="flex items-center justify-end gap-2">
                                                 <button
                                                     type="button"
+                                                    onClick={() => setEditItem(category)}
+                                                    className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-600"
+                                                    title="Edit category"
+                                                >
+                                                    <Pencil className="h-3.5 w-3.5" />
+                                                </button>
+                                                <button
+                                                    type="button"
                                                     onClick={() =>
                                                         toggle(category)
                                                     }
@@ -439,6 +449,14 @@ export default function CategoryTable() {
             {open && (
                 <CategoryModal
                     close={() => setOpen(false)}
+                    refresh={load}
+                />
+            )}
+
+            {editItem && (
+                <CategoryModal
+                    item={editItem}
+                    close={() => setEditItem(null)}
                     refresh={load}
                 />
             )}
