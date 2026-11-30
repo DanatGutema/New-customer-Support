@@ -517,6 +517,14 @@ export default function CustomFieldTable() {
                                             <div className="flex items-center justify-end gap-2">
                                                 <button
                                                     type="button"
+                                                    onClick={() => setEditItem(field)}
+                                                    className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-600"
+                                                    title="Edit custom field"
+                                                >
+                                                    <Pencil className="h-3.5 w-3.5" />
+                                                </button>
+                                                <button
+                                                    type="button"
                                                     onClick={() =>
                                                         toggleStatus(field)
                                                     }
@@ -593,6 +601,14 @@ export default function CustomFieldTable() {
             {open && (
                 <CustomFieldModal
                     close={() => setOpen(false)}
+                    refresh={load}
+                />
+            )}
+
+            {editItem && (
+                <CustomFieldModal
+                    item={editItem}
+                    close={() => setEditItem(null)}
                     refresh={load}
                 />
             )}

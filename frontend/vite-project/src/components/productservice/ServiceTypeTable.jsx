@@ -2,6 +2,7 @@ import {
     Plus,
     Wrench,
     MoreHorizontal,
+    Pencil,
     Power,
     RefreshCw,
     Search,
@@ -18,6 +19,7 @@ import ServiceTypeModal from "./ServiceTypeModal";
 export default function ServiceTypeTable() {
     const [services, setServices] = useState([]);
     const [open, setOpen] = useState(false);
+    const [editItem, setEditItem] = useState(null);
     const [search, setSearch] = useState("");
     const [statusFilter, setStatusFilter] = useState("ALL");
     const [loading, setLoading] = useState(true);
@@ -361,6 +363,14 @@ export default function ServiceTypeTable() {
                                             <div className="flex items-center justify-end gap-2">
                                                 <button
                                                     type="button"
+                                                    onClick={() => setEditItem(service)}
+                                                    className="flex h-8 w-8 items-center justify-center rounded-lg border border-slate-200 bg-white text-slate-500 transition hover:border-blue-200 hover:bg-blue-50 hover:text-blue-600"
+                                                    title="Edit service type"
+                                                >
+                                                    <Pencil className="h-3.5 w-3.5" />
+                                                </button>
+                                                <button
+                                                    type="button"
                                                     onClick={() =>
                                                         toggle(service)
                                                     }
@@ -436,6 +446,14 @@ export default function ServiceTypeTable() {
             {open && (
                 <ServiceTypeModal
                     close={() => setOpen(false)}
+                    refresh={load}
+                />
+            )}
+
+            {editItem && (
+                <ServiceTypeModal
+                    item={editItem}
+                    close={() => setEditItem(null)}
                     refresh={load}
                 />
             )}
